@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>젤리팜 2D (JellyFarm 2D) - 힐링 젤리 농장 게임</title>
+  <meta name="description" content="귀여운 젤리들을 키우고 돌보며 나만의 농장을 가꾸는 2D 힐링 방치형 시뮬레이션 게임, 젤리팜 2D.">
+  <meta property="og:title" content="젤리팜 2D (JellyFarm 2D)">
+  <meta property="og:description" content="귀여운 젤리와 함께하는 나만의 작은 젤리 농장. Google Play에서 다운로드하세요.">
+  <meta property="og:image" content="./assets/icon.png">
+  <meta property="og:url" content="https://play.google.com/store/apps/details?id=com.milemilesmile.JellyFarm2D">
+  <link rel="icon" href="./assets/icon.png" type="image/png">
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <style>
+    :root { --bg-dark:#0f1713; --bg-card:#16241d; --primary:#6ee7b7; --primary-deep:#10b981; --text-main:#f0fdf4; --text-muted:#9eb8a9; --border-color:rgba(110,231,183,0.22); --font-family:"Pretendard",-apple-system,BlinkMacSystemFont,system-ui,Roboto,sans-serif; }
+    html{scroll-behavior:smooth;} *{box-sizing:border-box;margin:0;padding:0;}
+    body{font-family:var(--font-family);background:var(--bg-dark);color:var(--text-main);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased;}
+    a{text-decoration:none;color:inherit;} .container{max-width:1140px;margin:0 auto;padding:0 24px;}
+    header{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(15,23,19,0.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--border-color);}
+    .nav-container{display:flex;justify-content:space-between;align-items:center;height:72px;}
+    .logo{display:flex;align-items:center;gap:12px;font-size:1.15rem;font-weight:700;} .logo img{width:40px;height:40px;border-radius:10px;object-fit:cover;}
+    .nav-links{display:flex;align-items:center;gap:28px;} .nav-links a{font-size:0.95rem;color:var(--text-muted);} .nav-links a:hover{color:var(--primary);}
+    .btn-download-sm{display:inline-flex;align-items:center;padding:10px 18px;background:linear-gradient(135deg,var(--primary),var(--primary-deep));color:#052e1c;font-weight:700;font-size:0.9rem;border-radius:30px;}
+    .hero{padding:150px 0 88px;position:relative;overflow:hidden;}
+    .hero-glow{position:absolute;top:8%;left:50%;transform:translateX(-50%);width:640px;height:640px;background:radial-gradient(circle,rgba(110,231,183,0.15) 0%,rgba(15,23,19,0) 70%);pointer-events:none;}
+    .hero-grid{display:grid;grid-template-columns:1.15fr 0.85fr;gap:48px;align-items:center;position:relative;z-index:1;}
+    .badge{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;background:rgba(110,231,183,0.12);border:1px solid var(--border-color);border-radius:20px;font-size:0.85rem;color:var(--primary);font-weight:600;margin-bottom:20px;}
+    .hero h1{font-size:2.8rem;line-height:1.25;font-weight:800;letter-spacing:-0.03em;margin-bottom:18px;} .hero h1 span{color:var(--primary);}
+    .hero p{font-size:1.06rem;color:var(--text-muted);margin-bottom:30px;max-width:520px;}
+    .btn-primary{display:inline-flex;align-items:center;padding:15px 28px;border-radius:14px;font-weight:700;font-size:1rem;background:linear-gradient(135deg,var(--primary),var(--primary-deep));color:#052e1c;box-shadow:0 8px 24px rgba(110,231,183,0.25);}
+    .hero-visual{background:var(--bg-card);border:1px solid var(--border-color);border-radius:24px;padding:18px;box-shadow:0 24px 60px rgba(0,0,0,0.45);}
+    .hero-visual img{width:100%;border-radius:16px;display:block;object-fit:cover;}
+    section{padding:80px 0;} .section-title{text-align:center;margin-bottom:48px;} .section-title h2{font-size:2rem;font-weight:800;margin-bottom:10px;} .section-title p{color:var(--text-muted);}
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+    .card{background:var(--bg-card);border:1px solid var(--border-color);border-radius:18px;padding:28px;} .card-icon{font-size:1.9rem;margin-bottom:12px;} .card h3{font-size:1.15rem;font-weight:700;margin-bottom:8px;} .card p{color:var(--text-muted);font-size:0.94rem;}
+    .cta-box{background:linear-gradient(135deg,#183026,#101d17);border:1px solid var(--border-color);border-radius:24px;padding:52px 32px;text-align:center;} .cta-box h2{font-size:1.95rem;font-weight:800;margin-bottom:12px;} .cta-box p{color:var(--text-muted);margin-bottom:26px;}
+    footer{border-top:1px solid var(--border-color);padding:44px 0;color:var(--text-muted);font-size:0.9rem;} .footer-grid{display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px;} .footer-links{display:flex;gap:20px;} .footer-links a:hover{color:var(--primary);}
+    @media(max-width:900px){.hero-grid,.grid-3{grid-template-columns:1fr;}.hero h1{font-size:2.15rem;}.nav-links a:not(.btn-download-sm){display:none;}}
+  </style>
+</head>
+<body>
+  <header><div class="container nav-container"><a href="#" class="logo"><img src="./assets/icon.png" alt="젤리팜 2D"><span>젤리팜 2D</span></a><nav class="nav-links"><a href="#features">주요 기능</a><a href="#support">고객지원</a><a class="btn-download-sm" href="https://play.google.com/store/apps/details?id=com.milemilesmile.JellyFarm2D" target="_blank" rel="noopener">Google Play</a></nav></div></header>
+  <section class="hero"><div class="hero-glow"></div><div class="container hero-grid"><div><div class="badge">🍀 2D 힐링 방치형 농장</div><h1>말랑말랑 젤리와 함께<br><span>나만의 작은 농장</span></h1><p>귀여운 젤리들을 수집하고 쓰다듬고 자동화하며 여유롭게 키워가는 2D 힐링 시뮬레이션 게임입니다.</p><a class="btn-primary" href="https://play.google.com/store/apps/details?id=com.milemilesmile.JellyFarm2D" target="_blank" rel="noopener">Google Play에서 다운로드</a></div><div class="hero-visual"><img src="./assets/icon.png" alt="젤리팜 2D 플레이 화면"></div></div></section>
+  <section id="features"><div class="container"><div class="section-title"><h2>바쁜 하루 속 말랑한 휴식</h2><p>가볍게 켜서 젤리들이 노는 모습만 봐도 힐링됩니다.</p></div><div class="grid-3"><div class="card"><div class="card-icon">🫧</div><h3>개성 있는 젤리 수집</h3><p>다양한 색과 성격의 젤리들을 키우고 농장을 풍성하게 채워보세요.</p></div><div class="card"><div class="card-icon">🤝</div><h3>쓰다듬기 &amp; 자동화</h3><p>직접 돌보는 재미는 물론 자동 돌봄 아이템으로 편하게 성장시킬 수 있습니다.</p></div><div class="card"><div class="card-icon">🌱</div><h3>부담 없는 힐링 플레이</h3><p>복잡한 경쟁 없이 내 속도에 맞춰 느긋하게 즐기는 감성 농장입니다.</p></div></div></div></section>
+  <section id="support"><div class="container"><div class="cta-box"><h2>나만의 젤리팜을 열어보세요</h2><p>지금 Google Play에서 젤리팜 2D를 만나보세요.</p><a class="btn-primary" href="https://play.google.com/store/apps/details?id=com.milemilesmile.JellyFarm2D" target="_blank" rel="noopener">Google Play 바로가기</a></div></div></section>
+  <footer><div class="container footer-grid"><div><strong style="color:var(--text-main);">지티이엔지 (G.T.eng) · 젤리팜 2D</strong><br>문의 이메일: <a href="mailto:axlose2024@gmail.com">axlose2024@gmail.com</a> · 고객지원: 010-6492-7792<br><span>© 2026 G.T.eng. All rights reserved.</span></div><div class="footer-links"><a href="https://play.google.com/store/apps/details?id=com.milemilesmile.JellyFarm2D" target="_blank" rel="noopener">Google Play</a><a href="mailto:axlose2024@gmail.com">문의하기</a></div></div></footer>
+</body>
+</html>
